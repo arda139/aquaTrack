@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaTrack | Su Takip</title>
+<style>
+:root{--blue:#168fe5;--deep:#0874c5;--ink:#17324d;--muted:#71849a;--bg:#f2f8fd;--line:#e4eef6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#eef8ff,#f8fbff);color:var(--ink);min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 50px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#36b7f5,#0874c5);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 22px #168fe533}
+h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{background:#e4f4ff;color:#0874c5;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 35px #164b7410}
+.card h2{font-size:16px;margin:0 0 18px}.hero{background:linear-gradient(145deg,#0879c9,#24a9ed);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:-80px;top:-100px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.hero h2{color:#fff;position:relative;z-index:1}.hero-content{display:flex;align-items:center;gap:28px;position:relative;z-index:1}
+.ring{width:174px;height:174px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(#fff var(--progress,0%),#ffffff38 0);position:relative}
+.ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#168bd4}
+.ring-inner{position:relative;text-align:center}.ring strong{font-size:30px;display:block}.ring span{font-size:12px;opacity:.85}
+.hero-info strong{font-size:25px;display:block;margin-bottom:6px}.hero-info p{margin:0;color:#e3f5ff;font-size:13px;line-height:1.5}
+.statrow{display:flex;gap:10px;margin-top:20px;position:relative;z-index:1}.stat{background:#ffffff1c;border:1px solid #ffffff25;border-radius:13px;padding:11px 14px;min-width:115px}.stat small{display:block;color:#d8f1ff;font-size:11px}.stat b{font-size:16px}
+.add-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.add{border:1px solid #d9ebf8;background:#f5fbff;border-radius:15px;padding:15px 8px;color:#0874c5;font-weight:800;cursor:pointer;transition:.15s}.add:hover{background:#e5f5ff;transform:translateY(-2px)}.add span{display:block;font-size:12px;font-weight:500;color:#6b8ba5;margin-top:4px}
+.custom{display:flex;gap:9px;margin-top:13px}.custom input,.goal-input{width:100%;border:1px solid #dce9f3;border-radius:12px;padding:12px;font-size:14px;outline:none;background:#fff}.custom input:focus,.goal-input:focus{border-color:var(--blue)}
+button.primary{border:0;background:var(--blue);color:white;border-radius:12px;padding:0 18px;font-weight:700;cursor:pointer}.button-row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}.secondary{border:1px solid #dce9f3;background:white;color:#45647e;border-radius:11px;padding:10px 13px;cursor:pointer;font-weight:600}
+.goal-line{display:flex;gap:9px;align-items:center}.goal-line .goal-input{max-width:150px}.goal-line button{padding:12px 15px}
+.history{margin-top:18px}.history-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #edf2f6;font-size:13px}.history-row:last-child{border:0}.history-date{color:#637d94}.history-val{font-weight:800;color:#0874c5}.empty{color:#91a2b2;font-size:13px;text-align:center;padding:18px 0}
+.note{font-size:11px;color:#7d91a3;line-height:1.5;margin-top:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#17324d;color:white;padding:11px 17px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero-content{gap:16px}.ring{width:145px;height:145px}.hero-info strong{font-size:21px}}
+@media(max-width:420px){.wrap{padding:18px 12px}.card{padding:17px}.hero-content{flex-direction:column;align-items:flex-start}.ring{align-self:center}.statrow{width:100%}.stat{flex:1;min-width:0}}
+
+.login-screen{position:fixed;inset:0;z-index:20;background:linear-gradient(145deg,#0879c9,#39b8f1);display:grid;place-items:center;padding:20px}
+.login-box{width:min(440px,100%);background:#fff;border-radius:26px;padding:30px;box-shadow:0 24px 70px #073e6a55;text-align:center}
+.login-icon{width:70px;height:70px;border-radius:22px;background:#e7f6ff;display:grid;place-items:center;font-size:36px;margin:0 auto 16px}
+.login-box h2{margin:0 0 8px;font-size:25px}.login-box p{color:#71849a;font-size:14px;line-height:1.5;margin:0 0 20px}
+.login-box input{width:100%;border:1px solid #dce9f3;border-radius:13px;padding:14px;font-size:15px;margin-bottom:10px}
+.login-box button{width:100%;padding:14px;border:0;border-radius:13px;background:#168fe5;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.login-box .skip{background:transparent;color:#6e8295;margin-top:7px}
+@media(max-width:760px){.login-box{padding:24px}}
+
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen" style="display:none">
+ <div class="login-box">
+  <div class="login-icon">💧</div>
+  <h2>AquaTrack'e hoş geldin</h2>
+  <p>Günlük su tüketimini takip et, hedefini belirle ve gelişimini görüntüle.</p>
+  <input id="loginName" maxlength="24" placeholder="Adını yaz (isteğe bağlı)" autocomplete="given-name">
+  <button id="startApp">Takibe başla</button>
+  <button class="skip" id="skipLogin">İsimsiz devam et</button>
+ </div>
+</div>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">💧</div><div><h1>AquaTrack</h1><div class="sub">Günlük su takip paneli · <span id="welcomeName">Merhaba!</span></div></div></div>
+ <button class="secondary" id="editProfile" style="white-space:nowrap">👤 Profilim</button>
+</header>
+<main class="grid">
+ <section class="card" style="grid-column:1/-1;padding:16px 20px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+   <div><strong id="profileTitle">Kişisel profil</strong><div class="sub">Su takibini kendi adına düzenle.</div></div>
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="profileName" class="goal-input" style="max-width:190px" maxlength="24" placeholder="Adın"><button class="primary" id="saveProfile" style="padding:12px 16px">Kaydet</button></div>
+  </div>
+ </section>
+ <section class="card hero">
+  <h2>Bugünkü ilerlemen</h2>
+  <div class="hero-content">
+   <div class="ring" id="ring"><div class="ring-inner"><strong id="percent">0%</strong><span>tamamlandı</span></div></div>
+   <div class="hero-info"><strong><span id="total">0</span> ml</strong><p>Bugün kaydettiğin toplam su miktarı.</p>
+    <div class="statrow"><div class="stat"><small>Günlük hedef</small><b id="goalText">2000 ml</b></div><div class="stat"><small>Kalan</small><b id="remaining">2000 ml</b></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>💧 Su ekle</h2>
+  <div class="add-grid">
+   <button class="add" data-amount="150">+150 ml<span>Küçük bardak</span></button>
+   <button class="add" data-amount="250">+250 ml<span>Bir bardak</span></button>
+   <button class="add" data-amount="500">+500 ml<span>Büyük şişe</span></button>
+  </div>
+  <div class="custom"><input id="customAmount" type="number" min="1" max="5000" placeholder="Özel miktar (ml)"><button class="primary" id="addCustom">Ekle</button></div>
+  <div class="button-row"><button class="secondary" id="undo">Son kaydı geri al</button><button class="secondary" id="reset">Bugünü sıfırla</button></div>
+  <p class="note">Kayıtlar bu tarayıcıda saklanır. Sayfayı kapatıp açsan da silinmez.</p>
+ </section>
+ <section class="card" style="grid-column:1/-1">
+  <h2>✨ Bugünün özeti</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+   <div style="background:#f2f9ff;border-radius:14px;padding:14px"><div class="sub">Bugünkü kayıt</div><strong id="summaryIntakes" style="font-size:22px;color:#0874c5">0</strong><div class="sub">su ekleme</div></div>
+   <div style="background:#f2f9ff;border-radius:14px;padding:14px"><div class="sub">Ortalama kayıt</div><strong id="summaryAverage" style="font-size:22px;color:#0874c5">0</strong><div class="sub">ml / kayıt</div></div>
+   <div style="background:#f2f9ff;border-radius:14px;padding:14px"><div class="sub">Hedef durumu</div><strong id="summaryStatus" style="font-size:18px;color:#0874c5">Devam</strong><div class="sub">günlük ilerleme</div></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>🎯 Günlük hedef</h2>
+  <p class="sub" style="margin:-8px 0 14px">Hedef miktarını kendin düzenleyebilirsin.</p>
+  <div class="goal-line"><input class="goal-input" id="goalInput" type="number" min="1" max="10000" value="2000"><button class="primary" id="saveGoal">Kaydet</button></div>
+  <p class="note">2000 ml yalnızca başlangıç örneğidir; herkes için uygun tek bir hedef yoktur. İhtiyaçlar yaşa, aktiviteye, hava durumuna ve sağlık koşullarına göre değişebilir.</p>
+ </section>
+ <section class="card">
+  <h2>📊 Haftalık su tüketimi</h2>
+  <p class="sub" style="margin:-8px 0 12px">Son 7 günün günlük toplamları</p>
+  <div id="weeklyChart" style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;height:150px;padding-top:8px"></div>
+  <div id="weeklySummary" class="note"></div>
+ </section>
+ <section class="card">
+  <h2>⏰ Su içme hatırlatıcısı</h2>
+  <p class="sub" style="margin:-8px 0 14px">Uygulama açıkken belirlediğin aralıkta hatırlatma gösterir.</p>
+  <div class="goal-line">
+   <select id="reminderInterval" class="goal-input" style="max-width:190px">
+    <option value="30">Her 30 dakikada</option>
+    <option value="60" selected>Her 1 saatte</option>
+    <option value="90">Her 1,5 saatte</option>
+    <option value="120">Her 2 saatte</option>
+   </select>
+   <button class="primary" id="reminderToggle">Hatırlatmayı aç</button>
+  </div>
+  <p class="note" id="reminderStatus">Hatırlatma kapalı.</p>
+ </section>
+ <section class="card">
+  <h2>📅 Son günlerin özeti</h2>
+  <div id="history" class="history"><div class="empty">Henüz kayıt bulunmuyor.</div></div>
+ </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='aquatrack-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+if(!data.days)data.days={};
+if(!data.goal)data.goal=2000;
+if(typeof data.name!=='string')data.name='';
+function day(){if(!data.days[today()])data.days[today()]=[];return data.days[today()]}
+function total(){return day().reduce((s,x)=>s+x,0)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function add(n){if(!Number.isFinite(n)||n<1||n>5000){notify('1-5000 ml arasında bir miktar gir.');return}day().push(Math.round(n));save();notify(n+' ml eklendi.')}
+function render(){
+ const displayName=data.name.trim();
+ document.getElementById('welcomeName').textContent=displayName?`Merhaba, ${displayName}!`:'Merhaba!';
+ document.getElementById('profileTitle').textContent=displayName?`${displayName}’in profili`:'Kişisel profil';
+ document.getElementById('profileName').value=data.name;
+ const sum=total(),goal=Number(data.goal)||2000,pct=Math.min(100,Math.round(sum/goal*100));
+ const count=day().length;
+ document.getElementById('summaryIntakes').textContent=count;
+ document.getElementById('summaryAverage').textContent=count?Math.round(sum/count).toLocaleString('tr-TR'):'0';
+ document.getElementById('summaryStatus').textContent=sum>=goal?'Tamamlandı':'Devam ediyor';
+ document.getElementById('total').textContent=sum.toLocaleString('tr-TR');
+ document.getElementById('goalText').textContent=goal.toLocaleString('tr-TR')+' ml';
+ document.getElementById('remaining').textContent=Math.max(0,goal-sum).toLocaleString('tr-TR')+' ml';
+ document.getElementById('percent').textContent=pct+'%';
+ document.getElementById('ring').style.setProperty('--progress',pct+'%');
+ document.getElementById('goalInput').value=goal;
+ const entries=Object.keys(data.days).sort().reverse().slice(0,7);
+ document.getElementById('history').innerHTML=entries.length?entries.map(d=>`<div class="history-row"><span class="history-date">${d===today()?'Bugün':new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</span><span class="history-val">${data.days[d].reduce((a,b)=>a+b,0).toLocaleString('tr-TR')} ml</span></div>`).join(''):'<div class="empty">Henüz kayıt bulunmuyor.</div>';
+ const last7=Array.from({length:7},(_,i)=>{const dt=new Date();dt.setDate(dt.getDate()-(6-i));const key=dt.toISOString().slice(0,10);return {key,label:dt.toLocaleDateString('tr-TR',{weekday:'short'}),value:(data.days[key]||[]).reduce((a,b)=>a+b,0)}});
+ const maxVal=Math.max(goal,...last7.map(x=>x.value),1);
+ document.getElementById('weeklyChart').innerHTML=last7.map(x=>{const h=Math.max(5,Math.round(x.value/maxVal*100));return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px"><span style="font-size:10px;color:#6b8298">${x.value?x.value+' ml':'-'}</span><div title="${x.key}: ${x.value} ml" style="height:${h}%;min-height:4px;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:${x.key===today()?'#0874c5':'#75c7f4'}"></div><span style="font-size:10px;color:#71849a">${x.label}</span></div>`}).join('');
+ const weeklyTotal=last7.reduce((s,x)=>s+x.value,0);
+ const activeDays=last7.filter(x=>x.value>0).length;
+ document.getElementById('weeklySummary').textContent=`7 günlük toplam: ${weeklyTotal.toLocaleString('tr-TR')} ml · Su kaydı girilen gün: ${activeDays}/7`;
+}
+const loginScreen=document.getElementById('loginScreen');
+if(!localStorage.getItem('aquatrack-welcomed')){loginScreen.style.display='grid';document.getElementById('loginName').value=data.name||'';}
+function enterApp(useName){const entered=document.getElementById('loginName').value.trim();if(useName&&entered)data.name=entered;localStorage.setItem('aquatrack-welcomed','yes');loginScreen.style.display='none';save();notify('AquaTrack hazır!');}
+document.getElementById('startApp').addEventListener('click',()=>enterApp(true));
+document.getElementById('skipLogin').addEventListener('click',()=>enterApp(false));
+document.getElementById('loginName').addEventListener('keydown',e=>{if(e.key==='Enter')enterApp(true)});
+document.getElementById('saveProfile').addEventListener('click',()=>{const name=document.getElementById('profileName').value.trim();if(name.length>24){notify('İsim en fazla 24 karakter olabilir.');return}data.name=name;save();notify(name?'Profil kaydedildi.':'Profil adı temizlendi.')});
+document.getElementById('editProfile').addEventListener('click',()=>{document.getElementById('profileName').focus()});
+document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>add(Number(b.dataset.amount))));
+document.getElementById('addCustom').addEventListener('click',()=>{const i=document.getElementById('customAmount');add(Number(i.value));i.value=''});
+document.getElementById('customAmount').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addCustom').click()});
+document.getElementById('saveGoal').addEventListener('click',()=>{const n=Number(document.getElementById('goalInput').value);if(!Number.isFinite(n)||n<1||n>10000){notify('1-10000 ml arasında hedef gir.');return}data.goal=Math.round(n);save();notify('Hedef güncellendi.')});
+document.getElementById('undo').addEventListener('click',()=>{if(day().length){day().pop();save();notify('Son kayıt geri alındı.')}else notify('Geri alınacak kayıt yok.')});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('Bugünün su kayıtları silinsin mi?')){data.days[today()]=[];save();notify('Bugünkü kayıtlar sıfırlandı.')}});
+let reminderTimer=null;
+let reminderOn=false;
+const reminderButton=document.getElementById('reminderToggle');
+const reminderStatus=document.getElementById('reminderStatus');
+function stopReminder(){if(reminderTimer)clearInterval(reminderTimer);reminderTimer=null;reminderOn=false;reminderButton.textContent='Hatırlatmayı aç';reminderStatus.textContent='Hatırlatma kapalı.';}
+reminderButton.addEventListener('click',()=>{
+ if(reminderOn){stopReminder();notify('Hatırlatma kapatıldı.');return;}
+ const minutes=Number(document.getElementById('reminderInterval').value)||60;
+ reminderOn=true;
+ reminderButton.textContent='Hatırlatmayı kapat';
+ reminderStatus.textContent=`Hatırlatma açık: her ${minutes} dakikada bir. Uygulama açık kalmalı.`;
+ notify('Hatırlatma etkinleştirildi.');
+ reminderTimer=setInterval(()=>{
+  const message='Su molası! İstersen biraz su içip AquaTrack’e kaydedebilirsin.';
+  notify(message);
+  if('Notification' in window && Notification.permission==='granted'){
+   new Notification('AquaTrack 💧',{body:message});
+  }
+ },minutes*60*1000);
+});
+if('Notification' in window && Notification.permission==='default'){
+ // Browser notifications are optional; in-page reminders work without permission.
+}
+render();
+</script>
+</body>
+</html>
